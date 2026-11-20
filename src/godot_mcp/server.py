@@ -64,7 +64,7 @@ _bridge = get_bridge()
 # ── Config ───────────────────────────────────────────────────────────────────
 
 DEFAULT_PORT = 10993
-DEFAULT_HOST = "0.0.0.0"  # noqa: S104
+DEFAULT_HOST = "127.0.0.1"
 VIEWPORT_DIR = Path(os.getenv("GODOT_MCP_VIEWPORT_DIR", str(Path.home() / ".godot-mcp" / "viewport")))
 
 
