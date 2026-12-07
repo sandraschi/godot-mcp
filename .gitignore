@@ -47,3 +47,7 @@ gdextension_interface.h
 reports/
 
 build/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
