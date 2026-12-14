@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] (assfix 2026-10-02, first full pass)
+- **Security: `.mcpb` bundle unpacking hardened.** `unpack_bundle()` used a hand-written tar filter that only rejected `..` and a leading `/` in member names; symlink/hardlink members and drive-qualified names passed it. Now uses PEP 706 `filter="data"`. Regression tests in `tests/test_mcpb_unpack_containment.py`.
 - `godot_shutdown` tool (confirm-gated) + standard annotation hint shapes fleet-wide (16 modules)
 - Fixed Prefab cards for prefab-ui 0.20 (positional API removed) + canonical ToolResult import (BUG-059)
 - Revived `--agentic` CodeMode (correct import path); fixed dispatcher wrong names + missing await

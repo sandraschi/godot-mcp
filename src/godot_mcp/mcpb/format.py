@@ -45,13 +45,10 @@ def unpack_bundle(bundle_path: Path, output_dir: Path) -> dict[str, Any]:
     assets_dir = output_dir / "assets"
     assets_dir.mkdir(exist_ok=True)
 
-    def safe_extract(member: tarfile.TarInfo, dest: str) -> tarfile.TarInfo | None:
-        if ".." in member.name or member.name.startswith("/"):
-            return None
-        return member
-
+    # PEP 706 "data" filter: refuses "..", absolute paths, drive-qualified names
+    # and links that leave output_dir, and raises instead of skipping silently.
     with tarfile.open(bundle_path, "r:gz") as tar:
-        tar.extractall(path=output_dir, filter=safe_extract if hasattr(tarfile, "TarInfo") else None)  # noqa: S202
+        tar.extractall(path=output_dir, filter="data")
 
     manifest_file = output_dir / "manifest.json"
     if not manifest_file.exists():
