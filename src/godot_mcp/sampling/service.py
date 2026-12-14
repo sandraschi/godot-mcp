@@ -80,7 +80,7 @@ async def _sample_via_openai_api(prompt: str, system: str | None, max_tokens: in
     if not base_url:
         return None
     api_key = os.getenv("GODOT_MCP_LLM_API_KEY", "").strip()
-    model = os.getenv("GODOT_MCP_LLM_MODEL", "deepseek-chat").strip()
+    model = os.getenv("GODOT_MCP_LLM_MODEL", "deepseek-flash").strip()
 
     messages = []
     if system:
