@@ -36,10 +36,14 @@ func _ready():
 
 func start_server(port: int = 9080) -> bool:
 	_port = port
-	var err := _server.listen(port)
+	# No login on this port, and it evaluates expressions: other devices only on request.
+	var host := OS.get_environment("GODOT_BRIDGE_BIND")
+	if host == "":
+		host = "127.0.0.1"
+	var err := _server.listen(port, host)
 	if err == OK:
 		_running = true
-		print("[MCP-Bridge] WebSocket server listening on port %d" % port)
+		print("[MCP-Bridge] WebSocket server listening on %s:%d" % [host, port])
 		return true
 	else:
 		printerr("[MCP-Bridge] Failed to listen on port %d: %d" % [port, err])

@@ -312,6 +312,7 @@ uv run python -m godot_mcp.server `
 |----------|---------|-------------|
 | `GODOT_HOST` | `127.0.0.1` | Hostname for the Godot TCP bridge |
 | `GODOT_PORT` | `9080` | Port for the Godot TCP bridge |
+| `GODOT_BRIDGE_BIND` | `127.0.0.1` | Read by Godot: the address the bridge listens on |
 | `GODOT_PATH` | auto-detect | Absolute path to `godot.exe`. Overrides PATH-based discovery |
 | `MCP_BRIDGE_URLS` | `""` | Comma-separated list of SSE URLs for cross-repo MCP bridge proxies |
 | `BUTLER_API_KEY` | — | itch.io API key for Butler push (never commit) |
@@ -344,6 +345,9 @@ Override the default bridge connection parameters. Useful when running Godot on 
 $env:GODOT_HOST = "192.168.1.100"
 $env:GODOT_PORT = "9080"
 ```
+
+The bridge has no login and listens on `127.0.0.1` only. For Godot on another machine, set
+`GODOT_BRIDGE_BIND` on that machine to its network address before starting Godot, on a trusted network only.
 
 ### `MCP_BRIDGE_URLS`
 

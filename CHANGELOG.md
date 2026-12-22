@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] - 2026-12-22
+- **Security:** the Godot bridge (port 9080, no login, evaluates expressions) listened on every network address. It now uses `127.0.0.1`; set `GODOT_BRIDGE_BIND` in the Godot environment for remote use.
 - `itch_ops`, `steam_ops` and `bridge_call_tool` were flagged read-only although they publish builds or run any tool on another server; they are now flagged destructive. `fleet_ops`, `godot_profile`, `godot_capture_viewport` and `show_viewport_card` are now flagged as changing things. Regression test in `tests/test_tool_annotations.py`.
 - `test_known_tool_without_bridge` no longer fails when a Godot bridge is running.
 
