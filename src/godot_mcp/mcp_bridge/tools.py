@@ -9,6 +9,7 @@ from godot_mcp.mcp_bridge import get_or_create_bridge
 
 _READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 _MUTATING = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
+_DESTRUCTIVE = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True}
 
 
 async def bridge_connect(
@@ -46,4 +47,4 @@ async def bridge_call_tool(
 
 def register(mcp):
     mcp.tool(annotations=_MUTATING, version="0.1.0")(bridge_connect)
-    mcp.tool(annotations=_READ_ONLY, version="0.1.0")(bridge_call_tool)
+    mcp.tool(annotations=_DESTRUCTIVE, version="0.1.0")(bridge_call_tool)

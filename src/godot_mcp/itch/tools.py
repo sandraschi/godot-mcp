@@ -12,6 +12,7 @@ from godot_mcp.itch import service
 
 _READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 _MUTATING = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
+_DESTRUCTIVE = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True}
 
 
 async def itch_status(ctx: Context | None = None) -> dict:
@@ -197,4 +198,4 @@ def register(mcp):
     mcp.tool(annotations=_MUTATING, version="0.2.1")(itch_push)
     mcp.tool(annotations=_READ_ONLY, version="0.2.1")(itch_latest_version)
     mcp.tool(annotations=_MUTATING, version="0.2.1")(ship_to_itch)
-    mcp.tool(annotations=_READ_ONLY, version="0.4.0")(itch_ops)
+    mcp.tool(annotations=_DESTRUCTIVE, version="0.4.0")(itch_ops)

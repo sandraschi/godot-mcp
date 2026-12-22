@@ -11,6 +11,7 @@ from godot_mcp.steam import service
 
 _READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 _MUTATING = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
+_DESTRUCTIVE = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": False, "openWorldHint": True}
 
 
 async def steam_status(ctx: Context | None = None) -> dict:
@@ -140,4 +141,4 @@ def register(mcp):
     mcp.tool(annotations=_MUTATING, version="0.3.0")(ship_to_steam_prerelease)
     mcp.tool(annotations=_MUTATING, version="0.3.0")(ship_to_steam_release)
     mcp.tool(annotations=_MUTATING, version="0.3.0")(ship_to_steam)
-    mcp.tool(annotations=_READ_ONLY, version="0.4.0")(steam_ops)
+    mcp.tool(annotations=_DESTRUCTIVE, version="0.4.0")(steam_ops)

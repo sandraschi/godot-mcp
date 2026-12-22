@@ -5,6 +5,10 @@ All notable changes to **godot-mcp** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-22
+- `itch_ops`, `steam_ops` and `bridge_call_tool` were flagged read-only although they publish builds or run any tool on another server; they are now flagged destructive. `fleet_ops`, `godot_profile`, `godot_capture_viewport` and `show_viewport_card` are now flagged as changing things. Regression test in `tests/test_tool_annotations.py`.
+- `test_known_tool_without_bridge` no longer fails when a Godot bridge is running.
+
 ## [Unreleased] (assfix 2026-10-02, first full pass)
 - **Security: `.mcpb` bundle unpacking hardened.** `unpack_bundle()` used a hand-written tar filter that only rejected `..` and a leading `/` in member names; symlink/hardlink members and drive-qualified names passed it. Now uses PEP 706 `filter="data"`. Regression tests in `tests/test_mcpb_unpack_containment.py`.
 - `godot_shutdown` tool (confirm-gated) + standard annotation hint shapes fleet-wide (16 modules)

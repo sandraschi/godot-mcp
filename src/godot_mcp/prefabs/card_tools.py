@@ -19,6 +19,7 @@ from godot_mcp.steam import service as steam_service
 logger = logging.getLogger("godot-mcp.cards")
 
 _READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
+_MUTATING = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False, "openWorldHint": False}
 
 
 def Heading(text: str, **kwargs) -> _Heading:
@@ -386,7 +387,7 @@ def register(mcp):
     mcp.tool(annotations=_READ_ONLY, name="show_steam_status_card", app=True)(show_steam_status_card)
     mcp.tool(annotations=_READ_ONLY, name="show_fleet_status_card", app=True)(show_fleet_status_card)
     mcp.tool(annotations=_READ_ONLY, name="show_workflows_card", app=True)(show_workflows_card)
-    mcp.tool(annotations=_READ_ONLY, name="show_viewport_card", app=True)(show_viewport_card)
+    mcp.tool(annotations=_MUTATING, name="show_viewport_card", app=True)(show_viewport_card)
     mcp.tool(annotations=_READ_ONLY, name="show_profile_card", app=True)(show_profile_card)
     mcp.tool(annotations=_READ_ONLY, name="show_validate_meshes_card", app=True)(show_validate_meshes_card)
     mcp.tool(annotations=_READ_ONLY, name="show_state_digest_card", app=True)(show_state_digest_card)

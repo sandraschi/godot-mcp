@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from godot_mcp.server import app
+from godot_mcp.services.godot_bridge import GodotBridge
 
 
 @pytest.fixture
@@ -73,7 +74,10 @@ def test_unknown_tool_returns_400(client):
     assert resp.status_code == 400
 
 
-def test_known_tool_without_bridge(client):
+def test_known_tool_without_bridge(client, monkeypatch):
+    # A Godot bridge may really be running on this machine
+    monkeypatch.setattr(GodotBridge, "connected", False)
+    monkeypatch.setattr(GodotBridge, "connect", lambda self: {"success": False, "error": "no bridge"})
     resp = client.post(
         "/api/v1/control/tool",
         json={"tool": "godot_status", "arguments": {}},

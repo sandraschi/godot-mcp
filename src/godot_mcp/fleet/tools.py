@@ -124,4 +124,4 @@ def register(mcp):
     mcp.tool(annotations=_MUTATING, version="0.2.1")(fleet_worldlabs_stage_mesh)
     mcp.tool(annotations=_MUTATING, version="0.2.1")(fleet_worldlabs_stage_splat)
     mcp.tool(annotations=_MUTATING, version="0.2.1")(fleet_worldlabs_import_mesh)
-    mcp.tool(annotations=_READ_ONLY, version="0.4.0")(fleet_ops)
+    mcp.tool(annotations=_MUTATING, version="0.4.0")(fleet_ops)
