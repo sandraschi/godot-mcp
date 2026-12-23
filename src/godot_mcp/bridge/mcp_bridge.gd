@@ -1,4 +1,4 @@
-# Godot-MCP Bridge — WebSocket server running inside Godot 4.0+
+# Godot-MCP Bridge - WebSocket server running inside Godot 4.0+
 # Place at res://mcp_bridge.gd and add as Autoload in project.godot
 extends Node
 
@@ -78,7 +78,7 @@ func _process(delta: float):
 			# Send handshake
 			_send_json({"type": "handshake", "version": "0.1.0", "godot_version": Engine.get_version_info(), "ready": true})
 
-	# Process incoming data (always runs — bridge is an Autoload)
+	# Process incoming data (always runs - bridge is an Autoload)
 	if _peer and _peer.get_status() == StreamPeerTCP.STATUS_CONNECTED:
 		var available := _peer.get_available_bytes()
 		if available > 0:
@@ -133,7 +133,7 @@ func _process(delta: float):
 			_step_until_request_id = ""
 			return
 
-		# Plain step count exhausted — re-freeze
+		# Plain step count exhausted - re-freeze
 		if _step_pending <= 0 and _step_until_condition == "":
 			_playtest_state = PlaytestState.FROZEN
 			Engine.time_scale = 0
@@ -465,7 +465,7 @@ func _cmd_import_vrm(request_id: String, params: Dictionary):
 	var dest := models_dir.path_join(import_name + ".vrm")
 	DirAccess.copy_absolute(vrm_path, dest)
 
-	# Load via ResourceLoader — the V-Sekai addon handles VRM→scene conversion
+	# Load via ResourceLoader - the V-Sekai addon handles VRM→scene conversion
 	var scene := ResourceLoader.load("res://models/" + import_name + ".vrm")
 	if not scene:
 		_send_error("VRM addon failed to import: resource returned null", request_id)
@@ -837,7 +837,7 @@ func _cmd_import_obj(request_id: String, params: Dictionary):
 func _cmd_export_web(request_id: String, params: Dictionary):
 	var output_path: String = params.get("output_path", "user://export/web/index.html")
 	# Web export requires export templates to be installed
-	# This is a placeholder — full implementation needs OS.shell_exec for godot CLI
+	# This is a placeholder - full implementation needs OS.shell_exec for godot CLI
 	var msg := "Web export requires godot --headless --export-release \"Web\" %s" % output_path
 	_send_response(request_id, {"exported": false, "message": msg, "requires_cli": true})
 
@@ -902,7 +902,7 @@ func _cmd_add_node(request_id: String, params: Dictionary):
 	node.name = node_name
 	parent.add_child(node)
 
-	# Position/rotation/mesh_type/dimensions/color — additive, backported 2026-09-03 for the
+	# Position/rotation/mesh_type/dimensions/color - additive, backported 2026-09-03 for the
 	# fixture spawner (mirrors unity3d-mcp's CreateObject extension). Only meaningful for
 	# Node3D and subtypes; silently skipped for Node2D/Control/CanvasLayer.
 	if node is Node3D:
@@ -1053,7 +1053,7 @@ func _load_stl_mesh(path: String) -> ArrayMesh:
 	# Godot 4 STL loading:
 	# Godot doesn't natively support STL in ResourceLoader,
 	# but we can use the .stl import plugin or load as OBJ if converted.
-	# For now, this is a placeholder — full STL import needs the godot-mcp
+	# For now, this is a placeholder - full STL import needs the godot-mcp
 	# server to pre-convert STL to OBJ or GLTF before loading.
 	var file := FileAccess.open(path, FileAccess.READ)
 	if not file:
@@ -1443,7 +1443,7 @@ func _cmd_import_splat(request_id: String, params: Dictionary):
 	multimesh.use_custom_data = true
 	multimesh.instance_count = n
 
-	# Unit quad — the shader does the billboarding
+	# Unit quad - the shader does the billboarding
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.0, 2.0)  # normalized quad [-1, 1]
 	quad.flip_faces = false
@@ -1962,7 +1962,7 @@ func _cmd_game_time_step_until(request_id: String, params: Dictionary):
 	_step_until_timeout = timeout_frames
 	_step_pending = max(timeout_frames, 1)
 	_playtest_state = PlaytestState.STEPPING
-	# Response is deferred — sent from _process when condition is met or timeout.
+	# Response is deferred - sent from _process when condition is met or timeout.
 	# The Python side blocks on bridge.send() until the response arrives.
 
 
