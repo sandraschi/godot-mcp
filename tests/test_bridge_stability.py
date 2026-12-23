@@ -7,6 +7,9 @@ Uses the real GodotBridge singleton — no mocks — to verify that:
 4. launch_bridge handles a missing project gracefully
 """
 
+import os
+import signal
+
 import pytest
 
 from godot_mcp.services.godot_bridge import GodotBridge, find_godot, get_bridge, launch_bridge
@@ -111,6 +114,9 @@ def test_launch_bridge_missing_project():
 def test_launch_bridge_no_project_found():
     """launch_bridge with empty root should detect the repo's project.godot."""
     result = launch_bridge()
+    if "pid" in result:
+        # This really starts Godot: stop it again, or every run leaves one behind.
+        os.kill(result["pid"], signal.SIGTERM)
     # If run from the godot-mcp repo root, project.godot exists -> success
     # If run elsewhere, it should fail gracefully
     from pathlib import Path

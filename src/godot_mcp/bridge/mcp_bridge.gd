@@ -62,8 +62,16 @@ func _process(delta: float):
 
 	_tick_animations(delta)
 
+	# Drop a client that left. Godot 4 only updates the status in poll(): without it a closed
+	# connection stays STATUS_CONNECTED and no later client is ever served.
+	if _peer:
+		_peer.poll()
+		if _peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+			print("[MCP-Bridge] Client disconnected")
+			_peer = null
+
 	# Accept new connections
-	if not _peer or _peer.get_status() == StreamPeerTCP.STATUS_NONE:
+	if not _peer:
 		_peer = _server.take_connection()
 		if _peer:
 			print("[MCP-Bridge] Client connected")
@@ -77,11 +85,6 @@ func _process(delta: float):
 			var data := _peer.get_string(available)
 			if data:
 				_handle_message(data)
-
-	# Handle disconnection
-	if _peer and _peer.get_status() == StreamPeerTCP.STATUS_ERROR:
-		print("[MCP-Bridge] Client disconnected")
-		_peer = null
 
 	# ─── Profiler auto-sampling (if enabled) ──────────────────────────────
 	if _profile_enabled:

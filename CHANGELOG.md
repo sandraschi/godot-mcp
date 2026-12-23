@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Security:** the Godot bridge (port 9080, no login, evaluates expressions) listened on every network address. It now uses `127.0.0.1`; set `GODOT_BRIDGE_BIND` in the Godot environment for remote use.
 - `itch_ops`, `steam_ops` and `bridge_call_tool` were flagged read-only although they publish builds or run any tool on another server; they are now flagged destructive. `fleet_ops`, `godot_profile`, `godot_capture_viewport` and `show_viewport_card` are now flagged as changing things. Regression test in `tests/test_tool_annotations.py`.
 - `test_known_tool_without_bridge` no longer fails when a Godot bridge is running.
+- The Godot bridge served one client only: after it disconnected, no other client got an answer until Godot was restarted. It now notices that a client left and accepts the next one. Projects with an installed copy of `mcp_bridge.gd` need the new file. Test against a real Godot in `tests/test_bridge_reconnect_live.py`.
+- `test_launch_bridge_no_project_found` left a Godot running after every test run; it now stops the one it started.
 
 ## [Unreleased] (assfix 2026-10-02, first full pass)
 - **Security: `.mcpb` bundle unpacking hardened.** `unpack_bundle()` used a hand-written tar filter that only rejected `..` and a leading `/` in member names; symlink/hardlink members and drive-qualified names passed it. Now uses PEP 706 `filter="data"`. Regression tests in `tests/test_mcpb_unpack_containment.py`.
